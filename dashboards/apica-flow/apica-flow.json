@@ -1,5 +1,5 @@
 {
-  "version": "2",
+  "version": "3",
   "configuration": {
     "minStep": 300
   },
@@ -1057,7 +1057,7 @@
             "order": 9,
             "minStep": 300
           },
-          "query": "round(sum(increase(apica_ns_app_ingested_raw_bytes{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])), 0.01) or vector(0)&duration=1h",
+          "query": "round((sum(increase(apica_ns_app_ingested_raw_bytes{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])) - (sum(increase(apica_ns_app_stream_copy_raw_bytes{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])) or vector(0))), 0.01) or vector(0)&duration=1h",
           "schema": "apica_ns_app_ingested_raw_bytes"
         },
         {
@@ -1096,7 +1096,7 @@
             "order": 10,
             "minStep": 300
           },
-          "query": "round(sum(rate(apica_ns_app_ingested_raw_bytes{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])), 0.01) or vector(0)&duration=1h",
+          "query": "round((sum(rate(apica_ns_app_ingested_raw_bytes{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])) - (sum(rate(apica_ns_app_stream_copy_raw_bytes{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])) or vector(0))), 0.01) or vector(0)&duration=1h",
           "schema": "apica_ns_app_ingested_raw_bytes"
         },
         {
@@ -1135,7 +1135,7 @@
             "order": 11,
             "minStep": 300
           },
-          "query": "round(sum(increase(logiq_namespace_app_incoming_message_count{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])), 0.01) or vector(0)&duration=1h",
+          "query": "round((sum(increase(logiq_namespace_app_incoming_message_count{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])) - (sum(increase(apica_ns_app_stream_copy_count{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])) or vector(0))), 0.01) or vector(0)&duration=1h",
           "schema": "logiq_namespace_app_incoming_message_count"
         },
         {
@@ -1174,7 +1174,7 @@
             "order": 12,
             "minStep": 300
           },
-          "query": "round(sum(rate(logiq_namespace_app_incoming_message_count{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])), 0.01) or vector(0)&duration=1h",
+          "query": "round((sum(rate(logiq_namespace_app_incoming_message_count{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])) - (sum(rate(apica_ns_app_stream_copy_count{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])) or vector(0))), 0.01) or vector(0)&duration=1h",
           "schema": "logiq_namespace_app_incoming_message_count"
         }
       ]
@@ -1221,7 +1221,7 @@
             "order": 1,
             "minStep": 300
           },
-          "query": "round(sum(increase(apica_ns_app_ingested_raw_bytes{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])), 0.01) or vector(0)&duration=1h",
+          "query": "round((sum(increase(apica_ns_app_ingested_raw_bytes{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])) - (sum(increase(apica_ns_app_stream_copy_raw_bytes{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])) or vector(0))), 0.01) or vector(0)&duration=1h",
           "schema": "apica_ns_app_ingested_raw_bytes"
         },
         {
@@ -1260,7 +1260,7 @@
             "order": 2,
             "minStep": 300
           },
-          "query": "round(sum(rate(apica_ns_app_ingested_raw_bytes{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])), 0.01) or vector(0)&duration=1h",
+          "query": "round((sum(rate(apica_ns_app_ingested_raw_bytes{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])) - (sum(rate(apica_ns_app_stream_copy_raw_bytes{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])) or vector(0))), 0.01) or vector(0)&duration=1h",
           "schema": "apica_ns_app_ingested_raw_bytes"
         },
         {
@@ -1299,7 +1299,7 @@
             "order": 3,
             "minStep": 300
           },
-          "query": "round(sum(increase(logiq_namespace_app_incoming_message_count{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])), 0.01) or vector(0)&duration=1h",
+          "query": "round((sum(increase(logiq_namespace_app_incoming_message_count{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])) - (sum(increase(apica_ns_app_stream_copy_count{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])) or vector(0))), 0.01) or vector(0)&duration=1h",
           "schema": "logiq_namespace_app_incoming_message_count"
         },
         {
@@ -1338,7 +1338,7 @@
             "order": 4,
             "minStep": 300
           },
-          "query": "round(sum(rate(logiq_namespace_app_incoming_message_count{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])), 0.01) or vector(0)&duration=1h",
+          "query": "round((sum(rate(logiq_namespace_app_incoming_message_count{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])) - (sum(rate(apica_ns_app_stream_copy_count{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])) or vector(0))), 0.01) or vector(0)&duration=1h",
           "schema": "logiq_namespace_app_incoming_message_count"
         },
         {
@@ -1533,7 +1533,7 @@
             "order": 9,
             "minStep": 300
           },
-          "query": "round(sum(increase(apica_ns_app_ingested_raw_bytes{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])), 0.01) or vector(0)&duration=1h",
+          "query": "round((sum(increase(apica_ns_app_ingested_raw_bytes{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])) - (sum(increase(apica_ns_app_stream_copy_raw_bytes{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])) or vector(0))), 0.01) or vector(0)&duration=1h",
           "schema": "apica_ns_app_ingested_raw_bytes"
         },
         {
@@ -1572,7 +1572,7 @@
             "order": 10,
             "minStep": 300
           },
-          "query": "round(sum(rate(apica_ns_app_ingested_raw_bytes{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])), 0.01) or vector(0)&duration=1h",
+          "query": "round((sum(rate(apica_ns_app_ingested_raw_bytes{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])) - (sum(rate(apica_ns_app_stream_copy_raw_bytes{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])) or vector(0))), 0.01) or vector(0)&duration=1h",
           "schema": "apica_ns_app_ingested_raw_bytes"
         },
         {
@@ -1611,7 +1611,7 @@
             "order": 11,
             "minStep": 300
           },
-          "query": "round(sum(increase(logiq_namespace_app_incoming_message_count{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])), 0.01) or vector(0)&duration=1h",
+          "query": "round((sum(increase(logiq_namespace_app_incoming_message_count{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])) - (sum(increase(apica_ns_app_stream_copy_count{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])) or vector(0))), 0.01) or vector(0)&duration=1h",
           "schema": "logiq_namespace_app_incoming_message_count"
         },
         {
@@ -1650,7 +1650,7 @@
             "order": 12,
             "minStep": 300
           },
-          "query": "round(sum(rate(logiq_namespace_app_incoming_message_count{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])), 0.01) or vector(0)&duration=1h",
+          "query": "round((sum(rate(logiq_namespace_app_incoming_message_count{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])) - (sum(rate(apica_ns_app_stream_copy_count{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])) or vector(0))), 0.01) or vector(0)&duration=1h",
           "schema": "logiq_namespace_app_incoming_message_count"
         },
         {
@@ -1689,7 +1689,7 @@
             "order": 13,
             "minStep": 300
           },
-          "query": "round(sum(increase(apica_ns_app_ingested_raw_bytes{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])), 0.01) or vector(0)&duration=1h",
+          "query": "round((sum(increase(apica_ns_app_ingested_raw_bytes{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])) - (sum(increase(apica_ns_app_stream_copy_raw_bytes{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])) or vector(0))), 0.01) or vector(0)&duration=1h",
           "schema": "apica_ns_app_ingested_raw_bytes"
         },
         {
@@ -1728,7 +1728,7 @@
             "order": 14,
             "minStep": 300
           },
-          "query": "round(sum(rate(apica_ns_app_ingested_raw_bytes{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])), 0.01) or vector(0)&duration=1h",
+          "query": "round((sum(rate(apica_ns_app_ingested_raw_bytes{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])) - (sum(rate(apica_ns_app_stream_copy_raw_bytes{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])) or vector(0))), 0.01) or vector(0)&duration=1h",
           "schema": "apica_ns_app_ingested_raw_bytes"
         },
         {
@@ -1767,7 +1767,7 @@
             "order": 15,
             "minStep": 300
           },
-          "query": "round(sum(increase(logiq_namespace_app_incoming_message_count{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])), 0.01) or vector(0)&duration=1h",
+          "query": "round((sum(increase(logiq_namespace_app_incoming_message_count{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])) - (sum(increase(apica_ns_app_stream_copy_count{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])) or vector(0))), 0.01) or vector(0)&duration=1h",
           "schema": "logiq_namespace_app_incoming_message_count"
         },
         {
@@ -1806,7 +1806,7 @@
             "order": 16,
             "minStep": 300
           },
-          "query": "round(sum(rate(logiq_namespace_app_incoming_message_count{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])), 0.01) or vector(0)&duration=1h",
+          "query": "round((sum(rate(logiq_namespace_app_incoming_message_count{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])) - (sum(rate(apica_ns_app_stream_copy_count{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])) or vector(0))), 0.01) or vector(0)&duration=1h",
           "schema": "logiq_namespace_app_incoming_message_count"
         },
         {
@@ -1843,7 +1843,7 @@
             "order": 17,
             "minStep": 300
           },
-          "query": "round(sum(increase(apica_ns_app_ingested_raw_bytes{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__interval}}])), 0.01)&duration=1h&step=5m",
+          "query": "round((sum(increase(apica_ns_app_ingested_raw_bytes{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__interval}}])) - (sum(increase(apica_ns_app_stream_copy_raw_bytes{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__interval}}])) or vector(0))), 0.01)&duration=1h&step=5m",
           "schema": "apica_ns_app_ingested_raw_bytes"
         },
         {
@@ -1880,7 +1880,7 @@
             "order": 18,
             "minStep": 300
           },
-          "query": "round(sum(increase(logiq_namespace_app_incoming_message_count{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__interval}}])), 0.01)&duration=1h&step=5m",
+          "query": "round((sum(increase(logiq_namespace_app_incoming_message_count{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__interval}}])) - (sum(increase(apica_ns_app_stream_copy_count{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__interval}}])) or vector(0))), 0.01)&duration=1h&step=5m",
           "schema": "logiq_namespace_app_incoming_message_count"
         },
         {
@@ -1994,7 +1994,7 @@
             "order": 21,
             "minStep": 300
           },
-          "query": "round(sum by (exported_namespace, app)(increase(apica_ns_app_ingested_raw_bytes{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__interval}}])), 0.01)&duration=1h&step=5m",
+          "query": "round((sum by (exported_namespace, app)(increase(apica_ns_app_ingested_raw_bytes{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__interval}}])) - (sum by (exported_namespace, app)(increase(apica_ns_app_stream_copy_raw_bytes{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__interval}}])) or sum by (exported_namespace, app)(increase(apica_ns_app_ingested_raw_bytes{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__interval}}])) * 0)), 0.01)&duration=1h&step=5m",
           "schema": "apica_ns_app_ingested_raw_bytes"
         },
         {
@@ -2034,7 +2034,7 @@
             "order": 22,
             "minStep": 300
           },
-          "query": "round(sum by (exported_namespace, app)(increase(logiq_namespace_app_incoming_message_count{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__interval}}])), 0.01)&duration=1h&step=5m",
+          "query": "round((sum by (exported_namespace, app)(increase(logiq_namespace_app_incoming_message_count{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__interval}}])) - (sum by (exported_namespace, app)(increase(apica_ns_app_stream_copy_count{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__interval}}])) or sum by (exported_namespace, app)(increase(logiq_namespace_app_incoming_message_count{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__interval}}])) * 0)), 0.01)&duration=1h&step=5m",
           "schema": "logiq_namespace_app_incoming_message_count"
         },
         {
@@ -2073,7 +2073,7 @@
             "order": 23,
             "minStep": 300
           },
-          "query": "round(sum by (app)(increase(apica_ns_app_ingested_raw_bytes{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__interval}}])), 0.01)&duration=1h&step=5m",
+          "query": "round((sum by (app)(increase(apica_ns_app_ingested_raw_bytes{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__interval}}])) - (sum by (app)(increase(apica_ns_app_stream_copy_raw_bytes{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__interval}}])) or sum by (app)(increase(apica_ns_app_ingested_raw_bytes{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__interval}}])) * 0)), 0.01)&duration=1h&step=5m",
           "schema": "apica_ns_app_ingested_raw_bytes"
         },
         {
@@ -2112,7 +2112,7 @@
             "order": 24,
             "minStep": 300
           },
-          "query": "round(sum by (app)(increase(logiq_namespace_app_incoming_message_count{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__interval}}])), 0.01)&duration=1h&step=5m",
+          "query": "round((sum by (app)(increase(logiq_namespace_app_incoming_message_count{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__interval}}])) - (sum by (app)(increase(apica_ns_app_stream_copy_count{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__interval}}])) or sum by (app)(increase(logiq_namespace_app_incoming_message_count{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__interval}}])) * 0)), 0.01)&duration=1h&step=5m",
           "schema": "logiq_namespace_app_incoming_message_count"
         },
         {
@@ -2564,7 +2564,7 @@
             "order": 37,
             "minStep": 300
           },
-          "query": "round(clamp_max(sum(increase(apica_pipeline_savings_bytes{pipelineName=~'.*', exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])) / (sum(increase(apica_ns_app_ingested_raw_bytes{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])) > 0) * 100, 100), 0.01) or vector(0)&duration=1h",
+          "query": "round(clamp_max(sum(increase(apica_pipeline_savings_bytes{pipelineName=~'.*', exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])) / ((sum(increase(apica_ns_app_ingested_raw_bytes{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])) - (sum(increase(apica_ns_app_stream_copy_raw_bytes{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])) or vector(0))) > 0) * 100, 100), 0.01) or vector(0)&duration=1h",
           "schema": "apica_pipeline_savings_bytes"
         },
         {
@@ -2592,7 +2592,7 @@
             "order": 38,
             "minStep": 300
           },
-          "query": "round(clamp_max(sum(rate(apica_pipeline_savings_bytes{pipelineName=~'.*', exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[5m])) / (sum(rate(apica_ns_app_ingested_raw_bytes{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[5m])) > 0) * 100, 100), 0.01) or vector(0)&duration=1h",
+          "query": "round(clamp_max(sum(rate(apica_pipeline_savings_bytes{pipelineName=~'.*', exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[5m])) / ((sum(rate(apica_ns_app_ingested_raw_bytes{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[5m])) - (sum(rate(apica_ns_app_stream_copy_raw_bytes{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[5m])) or vector(0))) > 0) * 100, 100), 0.01) or vector(0)&duration=1h",
           "schema": "apica_pipeline_savings_bytes"
         },
         {
@@ -2620,7 +2620,7 @@
             "order": 39,
             "minStep": 300
           },
-          "query": "round(clamp_max((sum(increase(apica_pipeline_events_in{pipelineName=~'.*', exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])) - sum(increase(apica_pipeline_events_out{pipelineName=~'.*', exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}]))) / (sum(increase(logiq_namespace_app_incoming_message_count{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])) > 0) * 100, 100), 0.01) or vector(0)&duration=1h",
+          "query": "round(clamp_max((sum(increase(apica_pipeline_events_in{pipelineName=~'.*', exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])) - sum(increase(apica_pipeline_events_out{pipelineName=~'.*', exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}]))) / ((sum(increase(logiq_namespace_app_incoming_message_count{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])) - (sum(increase(apica_ns_app_stream_copy_count{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__range}}])) or vector(0))) > 0) * 100, 100), 0.01) or vector(0)&duration=1h",
           "schema": "apica_pipeline_events_in"
         },
         {
@@ -2648,7 +2648,7 @@
             "order": 40,
             "minStep": 300
           },
-          "query": "round(clamp_max((sum(rate(apica_pipeline_events_in{pipelineName=~'.*', exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[5m])) - sum(rate(apica_pipeline_events_out{pipelineName=~'.*', exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[5m]))) / (sum(rate(logiq_namespace_app_incoming_message_count{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[5m])) > 0) * 100, 100), 0.01) or vector(0)&duration=1h",
+          "query": "round(clamp_max((sum(rate(apica_pipeline_events_in{pipelineName=~'.*', exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[5m])) - sum(rate(apica_pipeline_events_out{pipelineName=~'.*', exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[5m]))) / ((sum(rate(logiq_namespace_app_incoming_message_count{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[5m])) - (sum(rate(apica_ns_app_stream_copy_count{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[5m])) or vector(0))) > 0) * 100, 100), 0.01) or vector(0)&duration=1h",
           "schema": "apica_pipeline_events_in"
         },
         {
@@ -2922,7 +2922,7 @@
             "order": 47,
             "minStep": 300
           },
-          "query": "round(clamp_max(sum by (exported_namespace, app)(rate(apica_pipeline_savings_bytes{pipelineName=~'.*', exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__interval}}])) / (sum by (exported_namespace, app)(rate(apica_ns_app_ingested_raw_bytes{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__interval}}])) > 0) * 100, 100), 0.01)&duration=1h&step=5m",
+          "query": "round(clamp_max(sum by (exported_namespace, app)(rate(apica_pipeline_savings_bytes{pipelineName=~'.*', exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__interval}}])) / ((sum by (exported_namespace, app)(rate(apica_ns_app_ingested_raw_bytes{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__interval}}])) - (sum by (exported_namespace, app)(rate(apica_ns_app_stream_copy_raw_bytes{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__interval}}])) or sum by (exported_namespace, app)(rate(apica_ns_app_ingested_raw_bytes{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__interval}}])) * 0)) > 0) * 100, 100), 0.01)&duration=1h&step=5m",
           "schema": "apica_pipeline_savings_bytes"
         },
         {
@@ -2962,7 +2962,7 @@
             "order": 48,
             "minStep": 300
           },
-          "query": "round(clamp_max((sum by (exported_namespace, app)(rate(apica_pipeline_events_in{pipelineName=~'.*', exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__interval}}])) - sum by (exported_namespace, app)(rate(apica_pipeline_events_out{pipelineName=~'.*', exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__interval}}]))) / (sum by (exported_namespace, app)(rate(logiq_namespace_app_incoming_message_count{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__interval}}])) > 0) * 100, 100), 0.01)&duration=1h&step=5m",
+          "query": "round(clamp_max((sum by (exported_namespace, app)(rate(apica_pipeline_events_in{pipelineName=~'.*', exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__interval}}])) - sum by (exported_namespace, app)(rate(apica_pipeline_events_out{pipelineName=~'.*', exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__interval}}]))) / ((sum by (exported_namespace, app)(rate(logiq_namespace_app_incoming_message_count{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__interval}}])) - (sum by (exported_namespace, app)(rate(apica_ns_app_stream_copy_count{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__interval}}])) or sum by (exported_namespace, app)(rate(logiq_namespace_app_incoming_message_count{exported_namespace=~'.*', app=~'.*', service='logiq-flash'}[{{__interval}}])) * 0)) > 0) * 100, 100), 0.01)&duration=1h&step=5m",
           "schema": "apica_pipeline_events_in"
         },
         {
@@ -3767,7 +3767,7 @@
             "order": 3,
             "minStep": 300
           },
-          "query": "round(sum by (ruleName, outcome)(increase(apica_pipeline_rule_outcomes_total{pipelineName=~'.*', exported_namespace=~'.*', app=~'.*', service='logiq-flash', outcome=~'unmatched|matched|dropped|transformed'}[{{__range}}])) / ignoring(outcome) group_left() (sum by (ruleName)(increase(apica_pipeline_rule_outcomes_total{pipelineName=~'.*', exported_namespace=~'.*', app=~'.*', service='logiq-flash', outcome=~'unmatched|matched|dropped|transformed'}[{{__range}}])) > 0) * 100, 0.01)&duration=1h",
+          "query": "round(sum by (ruleName, outcome)(increase(apica_pipeline_rule_outcomes_total{pipelineName=~'.*', exported_namespace=~'.*', app=~'.*', service='logiq-flash', outcome=~'unmatched|matched|dropped|transformed|routed'}[{{__range}}])) / ignoring(outcome) group_left() (sum by (ruleName)(increase(apica_pipeline_rule_outcomes_total{pipelineName=~'.*', exported_namespace=~'.*', app=~'.*', service='logiq-flash', outcome=~'unmatched|matched|dropped|transformed|routed'}[{{__range}}])) > 0) * 100, 0.01)&duration=1h",
           "schema": "apica_pipeline_rule_outcomes_total"
         },
         {
