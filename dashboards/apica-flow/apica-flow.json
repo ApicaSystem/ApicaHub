@@ -3695,7 +3695,7 @@
         {
           "chart_type": "area",
           "data_source_name": "Ascent Metrics",
-          "name": "Total Savings per Rule Bytes %",
+          "name": "Savings per Pipeline and Rule Bytes %",
           "position": {
             "w": 6,
             "h": 10,
@@ -3709,10 +3709,11 @@
             "y": 30
           },
           "options": {
-            "description": "Bytes each rule removed as a share of bytes into its pipeline.",
+            "description": "Bytes each rule removed as a share of bytes into its pipeline. One line per pipeline and rule (legend: pipeline,rule).",
             "plot": {
               "errorColumn": "",
               "groupBy": [
+                "pipelineName",
                 "ruleName"
               ],
               "x": "timestamp",
@@ -3734,7 +3735,7 @@
         {
           "chart_type": "area",
           "data_source_name": "Ascent Metrics",
-          "name": "Total Savings per Rule Events %",
+          "name": "Savings per Pipeline and Rule Events %",
           "position": {
             "w": 6,
             "h": 10,
@@ -3748,10 +3749,11 @@
             "y": 30
           },
           "options": {
-            "description": "Events each rule dropped as a share of the events it ran on.",
+            "description": "Events each rule dropped as a share of the events it ran on in that pipeline. One line per pipeline and rule (legend: pipeline,rule).",
             "plot": {
               "errorColumn": "",
               "groupBy": [
+                "pipelineName",
                 "ruleName"
               ],
               "x": "timestamp",
