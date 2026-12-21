@@ -4607,6 +4607,7 @@
               "value": 0,
               "severityType": "warning"
             },
+            "interval": 600,
             "rearm": 300
           }
         },
